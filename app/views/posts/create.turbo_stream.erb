@@ -1,0 +1,28 @@
+<%= turbo_stream.prepend "posts-list" do %>
+  <div class="post-item">
+    <h3><%= @post.title %></h3>
+    <p><%= @post.body %></p>
+    <hr>
+  </div>
+<% end %>
+
+<%= turbo_stream.replace "post_form" do %>
+  <%= form_with model: Post.new,
+                id: "post_form",
+                data: { turbo_stream: true } do |f| %>
+
+    <p>
+      <%= f.text_field :title,
+                       placeholder: "Title",
+                       class: "input-field" %>
+    </p>
+
+    <p>
+      <%= f.text_area :body,
+                      placeholder: "Body",
+                      class: "input-field" %>
+    </p>
+
+    <%= f.submit "Add Post" %>
+  <% end %>
+<% end %>
